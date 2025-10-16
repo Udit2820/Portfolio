@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-start: 18 18 26;
+    --bg-end: 10 10 14;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-gradient-to-b from-[rgb(var(--bg-start))] to-[rgb(var(--bg-end))] text-white antialiased;
+    @apply selection:bg-neon-purple/30 selection:text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-glow;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-neon-purple/20 hover:bg-neon-purple/30 border border-neon-purple/40 text-white transition;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 👋 Add this at the bottom */
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2s ease-in-out 1;
+}
